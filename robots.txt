@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nasriddin0677.github.io/sardor-imtihonda/sitemap.xml
