@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sardor Imtihonda — fanlar bo‘yicha test savollarini ishlash va natijalarni ko‘rish platformasi."
+    />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Sardor Imtihonda</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="questions.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Sardor Imtihonda bosh sahifasi">
+        <span class="brand-mark" aria-hidden="true">SI</span>
+        <span>Sardor <strong>Imtihonda</strong></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-note">Bilim sari ishonchli qadam</span>
+        <button id="top-search-button" class="top-search-button" type="button">
+          <span aria-hidden="true">⌕</span> Qidirish
+        </button>
+      </div>
+    </header>
+
+    <main id="app" class="page-shell">
+      <section id="home-screen" class="screen">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> IMTIHON PLATFORMASI</p>
+            <h1>Bilimingizni <span>sinab ko‘ring.</span></h1>
+            <p class="hero-description">
+              Fanni tanlang, testni ishlang va natijangizni darhol bilib oling.
+              Har bir savolda to‘rtta javob varianti beriladi.
+            </p>
+            <div class="hero-facts">
+              <span><strong id="total-question-count">0</strong> ta savol</span>
+              <span class="fact-divider" aria-hidden="true"></span>
+              <span><strong id="total-subject-count">0</strong> ta fan</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-card">
+              <span class="art-check">✓</span>
+              <span class="art-line line-long"></span>
+              <span class="art-line line-short"></span>
+              <span class="art-answer"><span>✓</span> To‘g‘ri javob</span>
+            </div>
+            <span class="art-spark spark-one">✦</span>
+            <span class="art-spark spark-two">✦</span>
+          </div>
+        </div>
+
+        <section class="subject-section" aria-labelledby="subjects-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TESTLAR</p>
+              <h2 id="subjects-heading">Fanni tanlang</h2>
+            </div>
+            <p class="section-hint">O‘zingizga kerakli fandan boshlang</p>
+          </div>
+          <div id="subject-grid" class="subject-grid"></div>
+        </section>
+      </section>
+
+      <section id="library-screen" class="screen library-screen" hidden>
+        <button id="library-back" class="text-button back-button" type="button">
+          <span aria-hidden="true">←</span> Fanlarni tanlash
+        </button>
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow">FAN SAVOLLARI</p>
+            <h1 id="library-subject-name"></h1>
+            <p id="library-question-count" class="library-count"></p>
+          </div>
+          <button id="start-subject-test" class="primary-button" type="button">
+            Test ishlash <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Savol yoki javob variantini qidiring</span>
+          <input
+            id="question-search"
+            type="search"
+            placeholder="Savol yoki javob variantini qidiring..."
+            autocomplete="off"
+          />
+        </label>
+        <p id="search-summary" class="search-summary" aria-live="polite"></p>
+        <div id="question-list" class="question-list"></div>
+      </section>
+
+      <section id="quiz-screen" class="screen quiz-screen" hidden>
+        <button id="back-to-home" class="text-button back-button" type="button">
+          <span aria-hidden="true">←</span> Fanlarni tanlash
+        </button>
+        <div class="quiz-card">
+          <div class="quiz-topline">
+            <div>
+              <p id="quiz-subject-name" class="eyebrow">FAN NOMI</p>
+              <p id="quiz-progress-label" class="quiz-progress-label"></p>
+            </div>
+            <span id="quiz-score" class="score-pill">0 to‘g‘ri</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Test bajarilishi"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span id="progress-fill" class="progress-fill"></span>
+          </div>
+          <div class="question-area">
+            <p id="question-number" class="question-number"></p>
+            <h1 id="question-text" class="question-text"></h1>
+            <div
+              id="answer-list"
+              class="answer-list"
+              role="group"
+              aria-label="Javob variantlari"
+            ></div>
+            <div id="answer-feedback" class="answer-feedback" aria-live="polite" hidden></div>
+          </div>
+          <div class="quiz-footer">
+            <span id="quiz-footer-hint">To‘g‘ri deb bilgan javobingizni tanlang</span>
+            <button id="next-question" class="primary-button next-button" type="button" hidden>
+              Keyingi savol <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result-screen" hidden>
+        <div class="result-heading">
+          <p class="eyebrow">TEST YAKUNLANDI</p>
+          <h1 id="result-title">Ajoyib natija!</h1>
+          <p id="result-message"></p>
+        </div>
+        <div class="result-card">
+          <div class="result-score">
+            <span id="result-percent" class="result-percent">0%</span>
+            <span class="result-percent-label">to‘g‘ri javob</span>
+          </div>
+          <div class="result-divider"></div>
+          <div class="result-count">
+            <strong><span id="result-correct">0</span><span class="count-separator">/</span><span id="result-total">0</span></strong>
+            <span>savolga to‘g‘ri javob berdingiz</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="retry-test" class="primary-button" type="button">Qayta ishlash</button>
+          <button id="choose-another" class="secondary-button" type="button">Boshqa fanni tanlash</button>
+        </div>
+        <section class="review-section" aria-labelledby="review-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NATIJALAR</p>
+              <h2 id="review-heading">Javoblar tahlili</h2>
+            </div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>Sardor Imtihonda</span>
+      <span>Bilim — muvaffaqiyat kaliti</span>
+    </footer>
+  </body>
+</html>
